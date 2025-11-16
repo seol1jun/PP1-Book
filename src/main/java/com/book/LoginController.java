@@ -19,6 +19,8 @@ public class LoginController {
         return "login";
     }
 
+    //로그인은 단순 조회가 아니라, 서버의 상태(Session)에 변화를 주는 작업이라서 POST를 사용해야 함.
+    //get = 데이터조회,검색  ex) 검색,조회 Post = 데이터생성,변경 ex) 로그인,글쓰기,주문
     @RequestMapping(value = "/loginOk", method = RequestMethod.POST)
     public String loginCheck(HttpSession session, UserVO vo) {
         String returnURL = "";

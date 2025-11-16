@@ -7,3 +7,8 @@
         <typeAlias alias="book" type="com.book.BookVO" />
     </typeAliases>
 </configuration>
+<!--
+    mybatis란?
+        자바에서 DB를 더 쉽게 다루게 해주는 ORM(Object Relational Mapping) 프레임워크.
+        SQL은 그대로 쓰면서, 결과를 Java 객체(VO/DTO)에 매핑해줌.
+-->

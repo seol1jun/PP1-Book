@@ -3,24 +3,77 @@
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="Book">
+
+    <!--새로운 책을 DB에 추가. 예를 들어, #{title} → 자바 객체(BookVO)의 title 속성과 매핑.-->
     <insert id="insertBook">
         insert into Book (title, writer, category, publisher, rentok, isbn)
         values
         (#{title} , #{writer} , #{category}, #{publisher}, #{rentok}, #{isbn})
     </insert>
+    
+    <!--특정 책을 수정. where seq=#{seq} → seq는 책의 고유번호(PK).-->
     <update id="updateBook">
         update Book
         set title=#{title}, writer=#{writer}, category=#{category}, publisher=#{publisher}, rentok=#{rentok}, isbn=#{isbn}
         where seq=#{seq}
     </update>
+
+    <!--책 삭제-->
     <delete id="deleteBook">
         delete from Book where seq=#{seq}
     </delete>
+
+    <!--책 하나 가져오기. resultType="book" → BookVO와 매핑된 별칭을 의미-->
     <select id="getBook" resultType="book">
         select * from Book where seq=#{seq}
     </select>
+   
+    <!--모든 책 리스트 가져오기(최신순)-->
     <select id="getBookList" resultType="book">
         select * from Book order by seq desc
     </select>
+
 </mapper>
 
+<!--XML은 HTML처럼 <태그> 형식을 쓰지만, 화면 표시용이 아니라 데이터 저장/교환 목적-->
+<!--자바 코드에서 직접 SQL을 쓰면 코드가 복잡해지니까, SQL문을 따로 XML 파일에 정의해두고, DAO에서 불러와 실행하는 방식 
+즉, book-mapper.xml은 Book 관련 SQL 모음집.
+
+XML → 데이터를 구조적으로 표현하는 언어.
+
+book-mapper.xml → Book 관련 SQL을 모아둔 MyBatis 설정 파일.
+
+DAO에서 이 파일을 불러 SQL 실행 → 결과를 VO 객체로 매핑.
+
+<select> = 조회 SQL을 정의하는 MyBatis 전용 태그
+
+<insert> = 데이터 삽입 SQL
+
+<update> = 데이터 수정 SQL
+
+<delete> = 데이터 삭제 SQL
+
+그냥 <sql>이나 <query> 같은 임의의 태그로 쓰면 MyBatis가 인식하지 못함.
+
+MyBatis DTD(문서 정의)에 따라 <select>, <insert> 같은 태그만 유효.
+
+MyBatis는 XML을 읽을 때 태그 이름을 기준으로 “아 이건 SELECT 쿼리구나”, “이건 INSERT 구나” 하고 구분.
+-->
+
+<!--
+    <XML을 쓰는 이유>
+        SQL을 자바 코드 안에 문자열로 직접 쓰면(예: "SELECT * FROM Book") 코드가 지저분해지고 유지보수가 어려워짐.
+        XML 파일에 SQL을 빼두면, **코드(로직)**와 **쿼리(DB)**를 분리할 수 있음.
+        → DB 변경이 생겨도 XML만 고치면 되고, 자바 코드는 그대로 둘 수 있음.
+-->
+
+<!--
+    <동작과정>
+1. 컨트롤러에서 BookDAO.getBookList() 호출 (실제 실행은 Controller → DAO → MyBatis(XML) → DB 이렇게 흘러감)
+
+2. DAO 안에서 sqlSession.selectList("Book.getBookList") 실행
+
+3. MyBatis가 book-mapper.xml에서 <select id="getBookList"> SQL 찾아 실행
+
+4. 결과를 BookVO 리스트에 매핑해서 반환
+-->

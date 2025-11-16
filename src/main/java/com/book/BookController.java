@@ -72,3 +72,29 @@ public class BookController {
         return "view";
     }
 }
+
+/*
+VO → 데이터 구조
+
+DAO → DB 접근
+
+Service → 비즈니스 로직
+
+Controller → 요청/응답 처리
+
+Interceptor → 공통 처리(로그인 여부 체크 등)
+
+    <전체 동작 예시>
+
+        사용자가 브라우저에서 /login 요청
+        → LoginController 실행
+        → UserDAO.login() 호출해서 DB에서 사용자 확인
+        → 성공 시 HttpSession에 사용자 정보 저장.
+
+        사용자가 /book/list 요청
+        → LoginInterceptor가 먼저 실행되어 세션에 사용자 있는지 확인
+        → 있으면 BookController.list() 실행
+        → BookDAO.getBooks() 호출해서 DB에서 책 데이터 가져오기
+        → 결과를 Model에 담아서 list.jsp로 전달
+        → JSP에서 사용자에게 책 목록 보여줌.
+ */

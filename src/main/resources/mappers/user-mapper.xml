@@ -2,9 +2,9 @@
 <!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "https://mybatis.org/dtd/mybatis-3-mapper.dtd"><mapper namespace="User">
-    <select id = "getUser" resultType= "com.book.UserVO">
+    <select id = "getUser" resultType= "com.book.UserVO"> <!--getUser 라는 이름의 SQL문을 등록. 실행 결과는 com.book.UserVO 객체로 매핑. (즉, UserVO 클래스의 필드에 userid, password 값이 들어감)-->
         select userid, password from member
         where userid=#{userid} and password=#{password}
     </select>
 </mapper>
-
+<!--MyBatis에서 사용자 인증(로그인 확인)에 쓰이는 SQL 문 하나만 정의한 매퍼.-->
